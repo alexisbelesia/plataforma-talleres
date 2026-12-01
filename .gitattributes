@@ -1,0 +1,20 @@
+# Finales de línea: el repositorio y la copia de trabajo usan LF,
+# sin importar la configuración core.autocrlf de cada máquina.
+* text=auto eol=lf
+
+# Scripts de Windows: necesitan CRLF para funcionar bien.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binarios: nunca convertir.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.zip  binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
