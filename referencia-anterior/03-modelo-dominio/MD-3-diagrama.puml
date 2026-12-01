@@ -1,0 +1,122 @@
+@startuml
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<otra vista>> #EEEEEE
+  BorderColor<<otra vista>> #999999
+  FontColor<<otra vista>> #666666
+}
+title Modelo de dominio — MD-3 Agenda y servicios
+
+class Taller <<otra vista>>
+class Vehiculo <<otra vista>>
+class Persona <<otra vista>>
+class Personal <<otra vista>>
+class Presupuesto <<otra vista>>
+class TipoDeRepuesto <<otra vista>>
+class Disputa <<otra vista>>
+
+class CategoriaDeServicio {
+  nombre
+}
+class ServicioGlobal {
+  nombre
+  descripcion
+}
+class ServicioTaller {
+  codigo
+  nombre
+  descripcion
+  precioIndicativo
+  modalidad [fija / estimada / diagnóstico / abierta]
+  duracionEstimada
+  visibilidad [público / privado]
+  estado [activo / inactivo]
+  compatibilidad
+  propuestoAGlobal
+}
+class Turno {
+  origen [app / registro taller]
+  medio [app / WhatsApp / teléfono / mostrador]
+  fechaDeseada
+  franjaPreferida
+  fechaHoraIngreso
+  inicioEstimado
+  entregaEstimada
+  estado [solicitado / pendiente confirmación / confirmado / atendido / rechazado / cancelado / vencido / ausente]
+  motivo
+  sintomas
+  kmInformado
+  esperaElVehiculo [sí / no]
+  notasInternas
+}
+class HorarioDeAtencion {
+  dia
+  desde
+  hasta
+}
+class Excepcion {
+  tipo [feriado / cierre / cambio de horario]
+  desde
+  hasta
+  motivo
+}
+class DisponibilidadPersonal {
+  horarioHabitual
+  ausencias
+}
+class Especialidad {
+  nombre
+}
+class Recurso {
+  nombre
+  tipo
+  estado [disponible / en mantenimiento]
+}
+
+CategoriaDeServicio "1" -- "*" ServicioGlobal
+ServicioTaller "*" -- "1" ServicioGlobal : basado en >
+note left of ServicioGlobal
+  Si ningún servicio global corresponde,
+  el del taller se basa en "Otros" de la
+  categoría. Puede proponerse a revisión.
+end note
+
+Taller "1" -- "*" ServicioTaller
+ServicioTaller "*" -- "*" Recurso : requiere >
+ServicioTaller "*" -- "*" Especialidad : requiere >
+ServicioTaller "*" -- "*" TipoDeRepuesto : sugiere >
+note bottom of ServicioTaller
+  Plantilla genérica: define duración estimada y
+  sugiere tareas y tipos de repuesto (MD-1).
+end note
+
+Taller "1" -- "*" Turno : agenda >
+note right of Taller
+  capacidadMaximaSimultanea
+  cupoRecepcionDiaria
+  plazoConfirmacion
+  toleranciaLlegada
+  anticipacionCancelacion
+end note
+
+Turno "*" -- "1" Vehiculo : para >
+Turno "*" -- "1" Persona : persona de contacto >
+Turno "*" -- "*" ServicioTaller : incluye >
+Turno "*" -- "0..1" Presupuesto : vinculado a >
+Turno "*" -- "0..1" Personal : asesor responsable >
+Turno "*" -- "0..1" Personal : técnico asignado >
+Disputa "*" -- "0..1" Turno : disputa >
+
+Taller "1" -- "*" HorarioDeAtencion
+Taller "1" -- "*" Excepcion
+Taller "1" -- "*" Recurso
+Personal "1" -- "1" DisponibilidadPersonal
+Personal "*" -- "*" Especialidad
+
+note bottom of Turno
+  Calcula disponibilidad orientativa sin exponer datos internos (CU-15).
+  El taller evalúa capacidad, técnicos y recursos al programarlo (CU-02, CU-17).
+end note
+@enduml

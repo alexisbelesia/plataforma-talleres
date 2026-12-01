@@ -1,0 +1,16 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Dispositivo" as A_Dispositivo
+actor "Persona" as A_Persona
+rectangle "TallTrack" {
+  usecase "CU-29\nRecibir datos de telemetría" as U0
+  usecase "Registrar evento técnico" as E0
+}
+A_Dispositivo --> U0
+U0 -- A_Persona
+E0 ..> U0 : <<extend>>\n(si una señal se aparta de la referencia)
+@enduml

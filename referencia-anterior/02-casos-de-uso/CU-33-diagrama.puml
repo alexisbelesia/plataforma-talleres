@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Sistema" as A_Sistema
+actor "Administrador" as A_Administrador
+rectangle "TallTrack" {
+  usecase "CU-33\nResolver identidades duplicadas" as U0
+}
+A_Sistema --> U0
+A_Administrador --> U0
+@enduml

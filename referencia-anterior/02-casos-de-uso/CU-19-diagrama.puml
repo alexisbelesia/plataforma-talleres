@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #4A4A4A
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #333333
+skinparam actor {
+  BorderColor #2F5D8A
+  BackgroundColor #DCE9F7
+}
+skinparam rectangle {
+  BorderColor #2F5D8A
+  RoundCorner 20
+  FontStyle bold
+}
+skinparam usecase {
+  BorderColor #2F5D8A
+  BackgroundColor #FFFFFF
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+
+actor "Responsable del taller" as A_Responsable
+
+rectangle "TallTrack" {
+  usecase "**CU-19**\nConsultar estadísticas de repuestos" as U0 #DCE9F7
+
+  usecase "Consultar resultado económico\n(costo, cobrado y ganancia)" as I2
+  usecase "Consultar existencia recomendada\nsegún frecuencia de uso" as I1
+  usecase "Consultar consumo por modelo,\ncategoría y período" as I0
+
+  usecase "Consultar artículos que\nse agotan con frecuencia" as E0
+}
+
+A_Responsable -right-> U0
+
+U0 ..> I0 : <<extend>>
+U0 ..> I1 : <<extend>>
+U0 ..> I2 : <<extend>>
+
+E0 ..> U0 : <<extend>>\n(si lleva control\nde existencias)
+@enduml

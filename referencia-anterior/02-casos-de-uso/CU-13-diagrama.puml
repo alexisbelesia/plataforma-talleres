@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Responsable del taller" as A_Responsabledeltaller
+rectangle "TallTrack" {
+  usecase "CU-13\nGestionar personal y roles" as U0
+}
+A_Responsabledeltaller --> U0
+@enduml

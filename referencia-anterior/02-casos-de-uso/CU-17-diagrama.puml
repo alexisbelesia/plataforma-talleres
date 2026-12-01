@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #4A4A4A
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #333333
+skinparam actor {
+  BorderColor #2F5D8A
+  BackgroundColor #DCE9F7
+}
+skinparam rectangle {
+  BorderColor #2F5D8A
+  RoundCorner 20
+  FontStyle bold
+}
+skinparam usecase {
+  BorderColor #2F5D8A
+  BackgroundColor #FFFFFF
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+
+actor "Responsable del taller" as A_Responsable
+
+rectangle "TallTrack" {
+  usecase "**CU-17**\nConfigurar agenda y capacidad" as U0 #DCE9F7
+
+  usecase "Gestionar recursos y especialidades" as I2
+  usecase "Definir capacidad y cupos diarios" as I1
+  usecase "Configurar horarios y excepciones" as I0
+
+  usecase "Configurar umbrales de advertencia" as E0
+}
+
+A_Responsable --> U0
+
+U0 ..> I0 : <<include>>
+U0 ..> I1 : <<include>>
+U0 ..> I2 : <<include>>
+
+E0 ..> U0 : <<extend>>\n(para excepciones operativas)
+
+@enduml

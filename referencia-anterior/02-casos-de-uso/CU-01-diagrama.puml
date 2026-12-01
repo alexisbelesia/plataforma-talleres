@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Persona que trae el vehículo" as A_Personaquetraeelvehículo
+rectangle "TallTrack" {
+  usecase "CU-01\nRegistrar ingreso del vehículo" as U0
+  usecase "Identificar vehículo" as I0
+  usecase "CU-10\nRegistrar vehículo" as E0 <<otro CU>>
+  usecase "CU-09\nRegistrar persona" as E1 <<otro CU>>
+}
+A_Asesordeservicios --> U0
+U0 -- A_Personaquetraeelvehículo
+U0 ..> I0 : <<include>>
+E0 ..> U0 : <<extend>>\n(si el vehículo no existe)
+E1 ..> U0 : <<extend>>\n(si la persona no está registrada)
+@enduml

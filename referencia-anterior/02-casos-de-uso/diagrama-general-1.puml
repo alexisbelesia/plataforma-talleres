@@ -1,0 +1,40 @@
+@startuml
+left to right direction
+title Casos de uso — Iteración 1 — hilo principal
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Persona" as A_Persona
+actor "Técnico de taller" as A_Técnicodetaller
+actor "Responsable del taller" as A_Responsabledeltaller
+rectangle "TallTrack" {
+  usecase "CU-01\nRegistrar ingreso del vehículo" as CU01
+  usecase "CU-03\nConfeccionar y enviar presupuesto" as CU03
+  usecase "CU-04\nResponder presupuesto" as CU04
+  usecase "CU-05\nEjecutar orden de trabajo" as CU05
+  usecase "CU-06\nAmpliar presupuesto" as CU06
+  usecase "CU-07\nFinalizar orden de trabajo" as CU07
+  usecase "CU-08\nEntregar vehículo" as CU08
+  usecase "CU-02\nRegistrar turno" as CU02
+  usecase "CU-09\nRegistrar persona" as CU09
+  usecase "CU-10\nRegistrar vehículo" as CU10
+  usecase "CU-12\nRegistrar taller" as CU12
+  usecase "CU-13\nGestionar personal y roles" as CU13
+  usecase "CU-14\nGestionar servicios del taller" as CU14
+  usecase "CU-11\nCrear cuenta" as CU11
+}
+A_Asesordeservicios --> CU01
+A_Asesordeservicios --> CU03
+A_Asesordeservicios --> CU06
+A_Asesordeservicios --> CU08
+A_Asesordeservicios --> CU02
+A_Asesordeservicios --> CU09
+A_Asesordeservicios --> CU10
+A_Persona --> CU04
+A_Persona --> CU10
+A_Persona --> CU12
+A_Persona --> CU11
+A_Técnicodetaller --> CU05
+A_Técnicodetaller --> CU06
+A_Técnicodetaller --> CU07
+A_Responsabledeltaller --> CU13
+A_Responsabledeltaller --> CU14
+@enduml

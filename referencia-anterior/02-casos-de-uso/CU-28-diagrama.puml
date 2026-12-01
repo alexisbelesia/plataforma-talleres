@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Propietaria declarada" as A_Propietariadeclarada
+rectangle "TallTrack" {
+  usecase "CU-28\nVincular dispositivo de telemetría" as U0
+}
+A_Propietariadeclarada --> U0
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Administrador de TallTrack" as A_AdministradordeTallTrack
+rectangle "TallTrack" {
+  usecase "CU-36\nAtender excepciones de talleres y catálogos globales" as U0
+}
+A_AdministradordeTallTrack --> U0
+@enduml

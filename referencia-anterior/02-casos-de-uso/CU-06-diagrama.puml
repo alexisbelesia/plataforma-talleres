@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Técnico de taller" as A_Técnicodetaller
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Persona" as A_Persona
+rectangle "TallTrack" {
+  usecase "CU-06\nAmpliar presupuesto" as U0
+  usecase "CU-03\nConfeccionar y enviar presupuesto" as I0 <<otro CU>>
+  usecase "CU-04\nResponder presupuesto" as I1 <<otro CU>>
+}
+A_Técnicodetaller --> U0
+A_Asesordeservicios --> U0
+U0 -- A_Persona
+U0 ..> I0 : <<include>>
+U0 ..> I1 : <<include>>
+@enduml

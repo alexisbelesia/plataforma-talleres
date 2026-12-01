@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Persona" as A_Persona
+actor "Servicio de mensajería" as A_Serviciodemensajería
+rectangle "TallTrack" {
+  usecase "CU-12\nRegistrar taller" as U0
+  usecase "Confirmar teléfono con código" as I0
+  usecase "Confirmar correo con código" as E0
+}
+A_Persona --> U0
+U0 -- A_Serviciodemensajería
+U0 ..> I0 : <<include>>
+E0 ..> U0 : <<extend>>\n(si carga un correo)
+@enduml

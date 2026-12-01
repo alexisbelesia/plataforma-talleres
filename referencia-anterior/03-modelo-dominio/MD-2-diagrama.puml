@@ -1,0 +1,187 @@
+@startuml
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<otra vista>> #EEEEEE
+  BorderColor<<otra vista>> #999999
+  FontColor<<otra vista>> #666666
+}
+title Modelo de dominio — MD-2 Personas, talleres y vehículos
+
+class OrdenDeTrabajo <<otra vista>>
+
+class Persona {
+  nombre
+  apellido
+  dni [opcional]
+  direccion
+}
+class Cuenta {
+  estado [pendiente / activa]
+}
+class MedioDeContacto {
+  tipo [teléfono / correo]
+  valor
+  verificado
+}
+class PosibleDuplicado {
+  origen [al registrar persona / al cambiar teléfono, correo o DNI /
+ al crear cuenta / al declararse Propietaria]
+  estado [pendiente / unificado / descartado]
+}
+class Taller {
+  nombreComercial
+  ubicacion
+  estado [borrador / activo / suspendido / cerrado]
+  accesoDirectorio [habilitado / suspendido]
+  limiteDiarioBusquedas
+  informacionPublica
+  valorHora
+  validezPresupuestos
+}
+class RelacionPersonaTaller {
+  tipo [personal / cliente]
+  estado [activa / suspendida / desvinculada]
+}
+class Rol {
+  nombre [Responsable / Asesor / Técnico]
+}
+class PermisoAdicional {
+  nombre
+}
+class BusquedaDirectorio {
+  fecha
+  datoBuscado
+  formaConfirmacion [dato / código]
+  confirmada
+}
+class ReclamoDeVinculacion {
+  fecha
+  motivo
+  estado [pendiente / resuelto]
+}
+class Vehiculo {
+  patente
+  marca
+  modelo
+  anio
+  vin
+  motorizacion
+  combustible
+  estadoIdentidad [pendiente / validada / observado]
+  patenteACorregir
+}
+class RelacionPersonaVehiculo {
+  tipo [propietaria declarada / autorizada]
+  vigente
+}
+class PermisoDeConsulta {
+  alcance
+  estado [solicitado / otorgado / rechazado / revocado]
+  fechaSolicitud
+  fechaOtorgado
+  fechaRevocado
+}
+class Intervencion {
+  fechas
+  kilometraje
+  motivo
+  diagnostico
+  recomendaciones
+}
+class ConflictoDeIdentificacion {
+  estado [abierto / resuelto / para el Administrador]
+  resolucion
+}
+class ConflictoDePropiedad {
+  estado [abierto / resuelto]
+  evidencia
+}
+class Transferencia {
+  iniciadaPor [propietaria / destinataria]
+  estado [pendiente / aceptada / rechazada / en espera]
+  fechaInicio
+  fechaAceptacion
+}
+class DatosDeFacturacion {
+  razonSocial
+  cuit
+  condicionFiscal
+  domicilioFiscal
+}
+
+Persona "1" -- "0..1" Cuenta
+Persona "0..1" -- "*" MedioDeContacto
+Taller "0..1" -- "1..*" MedioDeContacto
+PosibleDuplicado "*" -- "2" Persona : une >
+Persona "1" -- "0..1" DatosDeFacturacion
+Persona "1" -- "*" RelacionPersonaTaller
+Taller "1" -- "*" RelacionPersonaTaller
+RelacionPersonaTaller "*" -- "*" Rol
+RelacionPersonaTaller "1" -- "*" PermisoAdicional
+Taller "1" -- "*" BusquedaDirectorio
+BusquedaDirectorio "*" -- "1" RelacionPersonaTaller : hecha por (personal) >
+BusquedaDirectorio "*" -- "0..1" Persona : encontró >
+ReclamoDeVinculacion "*" -- "1" Persona : reclama >
+ReclamoDeVinculacion "*" -- "1" Taller : sobre >
+Persona "1" -- "*" RelacionPersonaVehiculo
+Vehiculo "1" -- "*" RelacionPersonaVehiculo
+Vehiculo "1" -- "*" Intervencion : historial técnico >
+Intervencion "*" -- "1" Taller : realizada por >
+OrdenDeTrabajo "1" -- "0..1" Intervencion : genera al finalizar >
+Vehiculo "1" -- "*" PermisoDeConsulta
+PermisoDeConsulta "*" -- "0..1" Taller : otorgado a >
+PermisoDeConsulta "*" -- "0..1" Persona : otorgado a >
+ConflictoDeIdentificacion "*" -- "2" Vehiculo : entre >
+Vehiculo "1" -- "*" ConflictoDePropiedad
+ConflictoDePropiedad "*" -- "1" Persona : reclamante >
+Vehiculo "1" -- "*" Transferencia
+Transferencia "*" -- "1" Persona : origen >
+Transferencia "*" -- "1" Persona : destinataria >
+
+note right of Persona
+  <b>Persona</b>: una única identidad global (RN-03), con o sin Cuenta.
+  Cuando un taller la atiende queda como <b>cliente</b> de ese taller
+  (su cartera). Fuera de esa cartera nadie ve sus datos: otro taller
+  solo puede encontrarla con un dato exacto y vincularla si la
+  persona presente confirma su identidad (CU-23).
+  Ser "contacto" no es un tipo de persona: es su papel en una
+  atención concreta (quién trae o retira el vehículo, ver MD-1).
+end note
+note bottom of MedioDeContacto
+  Pertenece a una Persona <b>o</b> a un Taller, nunca a los dos.
+  El del taller: un teléfono obligatorio y un correo opcional,
+  cada uno confirmado con un código (CU-12).
+end note
+note bottom of RelacionPersonaTaller
+  Una sola clase para dos cosas: <b>cliente</b> (la cartera del
+  taller, CU-09/23) y <b>personal</b> (con roles, CU-13).
+end note
+note bottom of RelacionPersonaVehiculo
+  La Propietaria es <b>declarada</b>, no legal. La Autorizada solo
+  la designa la Propietaria (CU-22). Los cambios de dueño van
+  por Transferencia (CU-31) o ConflictoDePropiedad (CU-22).
+end note
+note right of Vehiculo
+  estadoIdentidad pasa de pendiente a validada solo al consultar
+  la fuente externa: ante un conflicto o antes de una
+  transferencia (CU-10, CU-34). patenteACorregir marca el
+  registro que no coincidió con la fuente (CU-34).
+end note
+note top of Taller
+  Siempre tiene al menos un <b>Responsable</b>: una RelacionPersonaTaller
+  de tipo personal con el Rol Responsable (RF-ROL-06). Quien lo
+  registra queda como Responsable (CU-12) y puede sumar otros (CU-13).
+  Queda activo al confirmar su teléfono, sin aprobación previa.
+  El acceso al directorio tiene un límite diario que crece con
+  las vinculaciones confirmadas y se suspende solo ante uso
+  anómalo (CU-12); las excepciones las atiende el Administrador (CU-36).
+end note
+note bottom of Intervencion
+  <b>Intervención</b>: resumen compartible de una orden de trabajo
+  finalizada. Conserva solo los datos técnicos que forman el
+  historial del vehículo. Excluye datos personales, precios e
+  información privada del taller (RF-HIS-03).
+end note
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Persona" as A_Persona
+actor "Propietaria declarada actual" as A_Propietariadeclaradaactual
+actor "Personas autorizadas" as A_Personasautorizadas
+rectangle "TallTrack" {
+  usecase "CU-22\nDeclarar propiedad y personas autorizadas" as U0
+  usecase "CU-31\nTransferir propiedad" as E0 <<otro CU>>
+}
+A_Persona --> U0
+U0 -- A_Propietariadeclaradaactual
+U0 -- A_Personasautorizadas
+E0 ..> U0 : <<extend>>\n(ya tiene Propietaria: solicita la transferencia)
+@enduml

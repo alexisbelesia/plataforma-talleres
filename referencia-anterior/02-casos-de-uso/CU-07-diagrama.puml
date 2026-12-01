@@ -1,0 +1,51 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #4A4A4A
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #333333
+skinparam actor {
+  BorderColor #2F5D8A
+  BackgroundColor #DCE9F7
+}
+skinparam rectangle {
+  BorderColor #2F5D8A
+  RoundCorner 20
+  FontStyle bold
+}
+skinparam usecase {
+  BorderColor #2F5D8A
+  BackgroundColor #FFFFFF
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+
+actor "Técnico de taller" as A_Técnicodetaller
+actor "Persona" as A_Persona
+actor "Asesor de servicios" as A_Asesordeservicios
+
+rectangle "TallTrack" {
+  usecase "**CU-07**\nFinalizar orden de trabajo" as U0 #DCE9F7
+  usecase "Pasar orden a entregada" as I3
+  usecase "Generar intervención\nen el historial técnico" as I2
+  usecase "Registrar recomendaciones\ny vencimientos" as I1
+  usecase "Registrar kilometraje" as I0
+  usecase "Calcular próximo\nmantenimiento" as E0
+  usecase "Señalar lectura\ncomo observada" as E1
+  usecase "Finalizar solo\ncon diagnóstico" as E2
+}
+
+A_Técnicodetaller --> U0
+
+U0 ..> I0 : <<include>>
+U0 ..> I1 : <<include>>
+U0 ..> I2 : <<include>>
+U0 ..> I3 : <<include>>
+
+E0 ..> U0 : <<extend>>\n(si la orden es preventiva)
+E1 ..> U0 : <<extend>>\n(si la lectura es menor que la última)
+E2 ..> U0 : <<extend>>\n(si se rechazó el presupuesto\nde reparación)
+
+U0 -- A_Persona
+A_Asesordeservicios --> I3
+@enduml

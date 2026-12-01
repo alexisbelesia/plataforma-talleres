@@ -1,0 +1,101 @@
+@startuml
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<otra vista>> #EEEEEE
+  BorderColor<<otra vista>> #999999
+  FontColor<<otra vista>> #666666
+}
+title Modelo de dominio — MD-5 Mantenimiento y telemetría
+
+class Vehiculo <<otra vista>>
+class Persona <<otra vista>>
+class OrdenDeTrabajo <<otra vista>>
+class Taller <<otra vista>>
+
+class LecturaKilometraje {
+  fecha
+  km
+  origen [taller / persona / dispositivo]
+  observada
+}
+class IntervaloMantenimiento {
+  km [10.000]
+  meses [12]
+}
+class ProximoMantenimiento {
+  fecha
+  km
+  recomendacion
+}
+class Vencimiento {
+  tipo [oblea / prueba hidráulica / VTV / seguro / patente / licencia]
+  fecha
+  origen
+  comprobante
+  aseguradora
+  poliza
+}
+class Notificacion {
+  evento
+  canal
+  fecha
+}
+class PreferenciaDeNotificacion {
+  canales
+  anticipacion
+}
+class Dispositivo {
+  identificador
+}
+class SesionDeConduccion {
+  inicio
+  fin
+  distancia
+  resumen
+}
+class Muestra {
+  instante
+  velocidad
+  rpm
+  consumo
+  carga
+  temperatura
+  ubicacion
+}
+class ValorDeReferencia {
+  senal
+  valor
+}
+class EventoTecnico {
+  fecha
+  ubicacion
+  valores
+}
+class CodigoDeFalla {
+  codigo
+  descripcion
+  desde
+  hasta
+  diagnosticado
+}
+
+Vehiculo "1" -- "*" LecturaKilometraje
+OrdenDeTrabajo "0..1" -- "0..1" LecturaKilometraje
+Vehiculo "1" -- "1" IntervaloMantenimiento
+Vehiculo "1" -- "0..1" ProximoMantenimiento
+ProximoMantenimiento "*" -- "0..1" OrdenDeTrabajo : calculado en >
+Vehiculo "1" -- "*" Vencimiento
+Persona "1" -- "*" Vencimiento : licencia >
+Vencimiento "*" -- "0..1" Taller : registrado por >
+Persona "1" -- "*" Notificacion
+Persona "1" -- "1" PreferenciaDeNotificacion
+Vehiculo "1" -- "0..1" Dispositivo : vinculado >
+Vehiculo "1" -- "*" SesionDeConduccion
+SesionDeConduccion "1" *-- "*" Muestra
+Vehiculo "1" -- "*" ValorDeReferencia
+SesionDeConduccion "1" -- "*" EventoTecnico
+Vehiculo "1" -- "*" CodigoDeFalla
+CodigoDeFalla "*" -- "0..1" OrdenDeTrabajo : diagnosticado en >
+@enduml

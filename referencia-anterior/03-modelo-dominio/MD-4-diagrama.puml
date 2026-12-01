@@ -1,0 +1,67 @@
+@startuml
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<otra vista>> #EEEEEE
+  BorderColor<<otra vista>> #999999
+  FontColor<<otra vista>> #666666
+}
+title Modelo de dominio — MD-4 Inventario
+
+class Taller <<otra vista>>
+class Presupuesto <<otra vista>>
+class ItemRepuesto <<otra vista>>
+class RepuestoUtilizado <<otra vista>>
+
+class CategoriaDeRepuesto {
+  nombre
+}
+class TipoDeRepuesto {
+  nombre
+}
+class Articulo {
+  nombre
+  marca
+  codigo
+  unidad
+  costo
+  precioSugerido
+  controlaExistencias
+  existenciaRecomendada
+}
+class Equivalencia
+class Aplicacion {
+  marca
+  modelo
+  anios
+}
+class Rentabilidad {
+  ambito [general / categoría / artículo]
+  porcentaje
+}
+class Movimiento {
+  tipo [entrada / salida / ajuste]
+  cantidad
+  fecha
+  motivo
+  registradoPor
+}
+class Reserva {
+  cantidad
+  estado [activa / consumida / liberada]
+}
+
+CategoriaDeRepuesto "1" -- "*" TipoDeRepuesto
+TipoDeRepuesto "1" -- "*" Articulo
+Taller "1" -- "*" Articulo : catálogo propio >
+Taller "1" -- "*" Rentabilidad
+Equivalencia "*" -- "2..*" Articulo : agrupa >
+Articulo "1" -- "*" Aplicacion
+Articulo "1" -- "*" Reserva
+Reserva "*" -- "1" Presupuesto : por >
+ItemRepuesto "*" -- "1" Articulo
+Articulo "1" -- "*" Movimiento
+Articulo "1" -- "*" RepuestoUtilizado
+Movimiento "0..1" -- "0..1" RepuestoUtilizado : salida por uso >
+@enduml

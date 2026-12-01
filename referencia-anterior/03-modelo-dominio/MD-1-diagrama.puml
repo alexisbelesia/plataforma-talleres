@@ -1,0 +1,174 @@
+@startuml
+hide methods
+hide circle
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor<<otra vista>> #EEEEEE
+  BorderColor<<otra vista>> #999999
+  FontColor<<otra vista>> #666666
+}
+title Modelo de dominio — MD-1 Atención
+
+class Vehiculo <<otra vista>>
+class Persona <<otra vista>>
+class Personal <<otra vista>>
+class Turno <<otra vista>>
+class Articulo <<otra vista>>
+note right of Articulo
+  <b>Artículo</b> (se define en MD-4 Inventario)
+  Repuesto o insumo del catálogo del taller:
+  nombre, marca, código, unidad, costo,
+  precio sugerido y control de existencias.
+end note
+class ServicioTaller <<otra vista>>
+note left of ServicioTaller
+  <b>Servicio del taller</b> (se define en MD-3)
+  Plantilla predeterminada del catálogo
+  (ej. Cambio de aceite y filtros) con mano de obra
+  estimada y sugerencias de repuestos y tareas.
+end note
+class CategoriaDeServicio <<otra vista>>
+class LecturaKilometraje <<otra vista>>
+class Intervencion <<otra vista>>
+
+class Recepcion {
+  fechaHora
+  motivo
+  estadoAlIngresar [daños / combustible / objetos]
+}
+class Evidencia {
+  tipo [foto / documento]
+  descripcion
+}
+class OrdenDeTrabajo {
+  numero
+  tipo [preventiva / correctiva]
+  estado [abierta / planificada / en ejecución / en espera / finalizada / entregada / cancelada]
+  diagnostico
+  codigosDeFalla
+  proximoMantenimiento
+  recomendaciones
+  fechaEstimadaEntrega
+  observaciones
+  notasInternas
+}
+class Tarea {
+  descripcion
+  inicioPlanificado
+  finEstimado
+  inicioReal
+  finReal
+  duracionReal
+  porAmpliacion
+}
+class Presupuesto {
+  tipo [diagnóstico / reparación]
+  version
+  estado [borrador / enviado / aprobado / aprobado parcial / rechazado / vencido / cancelado]
+  validezHasta
+  observaciones
+  notasInternas
+}
+abstract class ItemPresupuesto {
+  descripcion
+  cantidad
+  precio
+  estadoAprobacion
+}
+class ItemManoDeObra {
+  horas
+  modalidad [horas / monto fijo]
+}
+class ItemRepuesto {
+  costo
+}
+ItemPresupuesto <|-- ItemManoDeObra
+ItemPresupuesto <|-- ItemRepuesto
+class ServicioAplicado {
+  nombre
+  duracionEstimada
+  (copia del servicio predeterminado al presupuestar)
+}
+class Envio {
+  fecha
+  medio [app / correo / WhatsApp]
+}
+class AutorizacionDeTrabajos {
+  fecha
+  medio [app / WhatsApp / teléfono / presencial]
+  alcance [total / parcial]
+  importe
+}
+class RepuestoUtilizado {
+  cantidadPrevista
+  cantidadUsada
+  origen [taller / cliente]
+  equivalente [si reemplaza al previsto]
+  porAmpliacion
+}
+note bottom of RepuestoUtilizado
+  Cada tarea consume repuestos previstos en el presupuesto.
+  Puede usarse un artículo equivalente sin exceder el costo.
+  Repuestos no presupuestados requieren ampliación (CU-06).
+end note
+
+class Entrega {
+  fechaHora
+  conformidad [opcional]
+}
+class GarantiaAplicada {
+  plazo
+  condiciones
+}
+class Disputa {
+  fecha
+  motivo
+  estado [abierta / resuelta]
+  evidenciaBloqueada
+}
+
+Recepcion "*" -- "1" Vehiculo : de >
+Recepcion "*" -- "1" Persona : la presenta (contacto) >
+Recepcion "*" -- "1" Personal : registra >
+Recepcion "0..1" -- "0..1" Turno : atiende >
+Recepcion "1" -- "*" Evidencia
+Recepcion "1..*" -- "1" OrdenDeTrabajo : abre o se suma a >
+
+OrdenDeTrabajo "1" -- "1..*" Presupuesto : se autoriza con >
+Presupuesto "0..1" -- "*" Presupuesto : ampliación de <
+Presupuesto "1" *-- "1..*" ItemPresupuesto
+Presupuesto "1" *-- "*" ServicioAplicado
+ServicioAplicado "0..1" -- "*" ItemPresupuesto : agrupa >
+ServicioAplicado "*" -- "1" ServicioTaller : copia de >
+ItemRepuesto "*" -- "1" Articulo
+Presupuesto "1" -- "*" Envio
+Presupuesto "1" -- "0..1" AutorizacionDeTrabajos : otorga >
+AutorizacionDeTrabajos "*" -- "1" Persona : otorgada por >
+
+OrdenDeTrabajo "1" *-- "1..*" Tarea
+Tarea "*" -- "1" Personal : técnico responsable >
+Tarea "*" -- "0..1" ItemManoDeObra : surge de >
+ItemManoDeObra "*" -- "0..1" CategoriaDeServicio : clasificada en >
+note bottom of ItemManoDeObra
+  Categoría obligatoria solo si la mano
+  de obra no viene de un servicio (RF-PRE-04).
+end note
+
+Tarea "1" -- "*" RepuestoUtilizado : insumos de la tarea >
+RepuestoUtilizado "*" -- "1" Articulo : artículo usado >
+RepuestoUtilizado "*" -- "0..1" ItemRepuesto : previsto en >
+
+OrdenDeTrabajo "1" -- "*" Evidencia
+OrdenDeTrabajo "1" -- "0..1" LecturaKilometraje : registra >
+OrdenDeTrabajo "1" -- "0..1" Entrega
+Entrega "*" -- "1" Persona : retira (contacto) >
+Tarea "1" -- "0..1" GarantiaAplicada
+OrdenDeTrabajo "1" -- "0..1" Intervencion : genera >
+
+Disputa "*" -- "0..1" Turno : disputa >
+Disputa "*" -- "0..1" Presupuesto : disputa >
+Disputa "*" -- "0..1" OrdenDeTrabajo : disputa >
+Disputa "*" -- "0..1" Tarea : disputa >
+Disputa "*" -- "1" Persona : abre >
+Disputa "*" -- "0..1" Personal : revisa >
+@enduml

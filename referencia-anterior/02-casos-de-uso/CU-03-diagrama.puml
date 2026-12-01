@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Persona" as A_Persona
+rectangle "TallTrack" {
+  usecase "CU-03\nConfeccionar y enviar presupuesto" as U0
+  usecase "Agregar ítems al presupuesto" as I0
+  usecase "Sugerir artículos para el vehículo" as I1
+  usecase "Crear artículo en el momento" as E0
+  usecase "Generar versión" as E1
+}
+A_Asesordeservicios --> U0
+U0 -- A_Persona
+U0 ..> I0 : <<include>>
+U0 ..> I1 : <<include>>
+E0 ..> U0 : <<extend>>\n(si el repuesto no está en el catálogo)
+E1 ..> U0 : <<extend>>\n(si se modifica uno enviado)
+@enduml

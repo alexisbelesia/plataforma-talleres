@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Fuente externa de datos vehiculares" as A_Fuenteexternadedatosvehiculares
+actor "Propietaria declarada del registro observado" as A_Propietariadeclaradadelregistroobservado
+actor "Administrador de TallTrack" as A_AdministradordeTallTrack
+rectangle "TallTrack" {
+  usecase "CU-34\nResolver conflicto de patente" as U0
+  usecase "Consultar fuente externa" as I0
+}
+A_Asesordeservicios --> U0
+U0 -- A_Fuenteexternadedatosvehiculares
+U0 -- A_Propietariadeclaradadelregistroobservado
+U0 -- A_AdministradordeTallTrack
+U0 ..> I0 : <<include>>
+@enduml

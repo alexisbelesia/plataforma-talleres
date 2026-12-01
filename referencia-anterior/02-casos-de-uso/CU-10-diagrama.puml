@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Persona" as A_Persona
+rectangle "TallTrack" {
+  usecase "CU-10\nRegistrar vehículo" as U0
+  usecase "CU-22\nDeclarar propiedad y personas autorizadas" as E0 <<otro CU>>
+  usecase "CU-34\nResolver conflicto de patente" as E1 <<otro CU>>
+}
+A_Asesordeservicios --> U0
+A_Persona --> U0
+E0 ..> U0 : <<extend>>\n(ya tiene otra Propietaria declarada)
+E1 ..> U0 : <<extend>>\n(patente existente con datos distintos)
+@enduml

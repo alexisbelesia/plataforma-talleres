@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+title Casos de uso — Iteración 2 — proyecto final
+actor "Persona" as A_Persona
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Responsable del taller" as A_Responsabledeltaller
+actor "Taller autorizado" as A_Tallerautorizado
+actor "Propietaria declarada" as A_Propietariadeclarada
+actor "Tiempo" as A_Tiempo
+actor "Dispositivo" as A_Dispositivo
+rectangle "TallTrack" {
+  usecase "CU-15\nSolicitar turno" as CU15
+  usecase "CU-16\nGestionar estado del turno" as CU16
+  usecase "CU-17\nConfigurar agenda y capacidad" as CU17
+  usecase "CU-18\nGestionar artículos y existencias" as CU18
+  usecase "CU-22\nDeclarar propiedad y personas autorizadas" as CU22
+  usecase "CU-20\nConsultar historial técnico" as CU20
+  usecase "CU-21\nGestionar permisos de consulta" as CU21
+  usecase "CU-23\nBuscar persona en el directorio compartido" as CU23
+  usecase "CU-24\nGestionar vencimientos" as CU24
+  usecase "CU-25\nRegistrar kilometraje e intervalo" as CU25
+  usecase "CU-26\nEmitir avisos programados" as CU26
+  usecase "CU-27\nConfigurar preferencias de notificación" as CU27
+  usecase "CU-28\nVincular dispositivo de telemetría" as CU28
+  usecase "CU-29\nRecibir datos de telemetría" as CU29
+  usecase "CU-30\nConsultar telemetría" as CU30
+}
+A_Persona --> CU15
+A_Persona --> CU16
+A_Persona --> CU22
+A_Persona --> CU20
+A_Persona --> CU24
+A_Persona --> CU25
+A_Persona --> CU27
+A_Persona --> CU30
+A_Asesordeservicios --> CU16
+A_Asesordeservicios --> CU23
+A_Responsabledeltaller --> CU17
+A_Responsabledeltaller --> CU18
+A_Tallerautorizado --> CU20
+A_Tallerautorizado --> CU24
+A_Tallerautorizado --> CU30
+A_Propietariadeclarada --> CU21
+A_Propietariadeclarada --> CU28
+A_Tiempo --> CU26
+A_Dispositivo --> CU29
+@enduml

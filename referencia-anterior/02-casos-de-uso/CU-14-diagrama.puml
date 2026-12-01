@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam ArrowColor #4A4A4A
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #333333
+skinparam actor {
+  BorderColor #2F5D8A
+  BackgroundColor #DCE9F7
+}
+skinparam rectangle {
+  BorderColor #2F5D8A
+  RoundCorner 20
+  FontStyle bold
+}
+skinparam usecase {
+  BorderColor #2F5D8A
+  BackgroundColor #FFFFFF
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+
+actor "Responsable del taller" as A_Responsabledeltaller
+
+rectangle "TallTrack" {
+  usecase "**CU-14**\nGestionar servicios del taller" as U0 #DCE9F7
+
+  usecase "Configurar compatibilidad,\nrecursos y sugerencias" as I2
+  usecase "Definir parámetros\ny precios del taller" as I1
+  usecase "Seleccionar servicio\ndel catálogo global" as I0
+
+  usecase "Proponer servicio al\ncatálogo global" as E3
+  usecase "Desactivar servicio\ndel taller" as E2
+  usecase "Crear servicio propio\nen categoría 'Otros'" as E0
+}
+
+A_Responsabledeltaller --> U0
+
+U0 ..> I0 : <<include>>
+U0 ..> I1 : <<include>>
+U0 ..> I2 : <<include>>
+
+E0 ..> U0 : <<extend>>\n(si no existe en el\ncatálogo global)
+E2 ..> U0 : <<extend>>\n(para suspenderlo sin\nafectar históricos)
+E3 ..> U0 : <<extend>>\n(propuesta sujeta\na revisión)
+@enduml

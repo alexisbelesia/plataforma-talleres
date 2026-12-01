@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor<<otro CU>> #EEEEEE
+}
+actor "Propietaria declarada" as A_Propietariadeclarada
+actor "Taller o Persona autorizada" as A_TalleroPersonaautorizada
+rectangle "TallTrack" {
+  usecase "CU-21\nGestionar permisos de consulta" as U0
+}
+A_Propietariadeclarada --> U0
+U0 -- A_TalleroPersonaautorizada
+@enduml

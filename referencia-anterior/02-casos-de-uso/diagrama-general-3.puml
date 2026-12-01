@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+title Casos de uso — Iteración 3 — futuro
+actor "Responsable del taller" as A_Responsabledeltaller
+actor "Propietaria declarada" as A_Propietariadeclarada
+actor "Persona" as A_Persona
+actor "Sistema" as A_Sistema
+actor "Administrador" as A_Administrador
+actor "Asesor de servicios" as A_Asesordeservicios
+actor "Personas involucradas" as A_Personasinvolucradas
+actor "Administrador de TallTrack" as A_AdministradordeTallTrack
+rectangle "TallTrack" {
+  usecase "CU-19\nConsultar estadísticas de repuestos" as CU19
+  usecase "CU-31\nTransferir propiedad" as CU31
+  usecase "CU-32\nDisputar una operación" as CU32
+  usecase "CU-33\nResolver identidades duplicadas" as CU33
+  usecase "CU-34\nResolver conflicto de patente" as CU34
+  usecase "CU-35\nRegistrar datos de facturación" as CU35
+  usecase "CU-36\nVerificar taller y revisar propuestas" as CU36
+}
+A_Responsabledeltaller --> CU19
+A_Propietariadeclarada --> CU31
+A_Persona --> CU32
+A_Persona --> CU35
+A_Sistema --> CU33
+A_Administrador --> CU33
+A_Asesordeservicios --> CU34
+A_Personasinvolucradas --> CU34
+A_AdministradordeTallTrack --> CU36
+@enduml
